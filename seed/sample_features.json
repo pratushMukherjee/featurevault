@@ -1,0 +1,135 @@
+{
+  "feature_groups": [
+    {
+      "name": "user_features",
+      "description": "Core user financial profile features used for credit risk assessment and fraud detection",
+      "entity_type": "user",
+      "features": [
+        {
+          "name": "credit_score",
+          "description": "FICO credit score from credit bureau pull",
+          "data_type": "int",
+          "ttl_seconds": 604800
+        },
+        {
+          "name": "annual_income",
+          "description": "Self-reported annual income in USD",
+          "data_type": "float",
+          "ttl_seconds": 2592000
+        },
+        {
+          "name": "debt_to_income_ratio",
+          "description": "Total monthly debt payments divided by gross monthly income",
+          "data_type": "float",
+          "ttl_seconds": 604800
+        },
+        {
+          "name": "account_age_days",
+          "description": "Number of days since account creation",
+          "data_type": "int",
+          "ttl_seconds": 86400
+        },
+        {
+          "name": "num_prior_loans",
+          "description": "Total number of previously completed loans with Affirm",
+          "data_type": "int",
+          "ttl_seconds": 86400
+        }
+      ]
+    },
+    {
+      "name": "loan_features",
+      "description": "Loan-level features for underwriting and portfolio analysis",
+      "entity_type": "loan",
+      "features": [
+        {
+          "name": "principal_amount",
+          "description": "Original loan principal amount in USD",
+          "data_type": "float",
+          "ttl_seconds": 2592000
+        },
+        {
+          "name": "interest_rate",
+          "description": "Annual percentage rate (APR) for the loan",
+          "data_type": "float",
+          "ttl_seconds": 2592000
+        },
+        {
+          "name": "term_months",
+          "description": "Loan term duration in months",
+          "data_type": "int",
+          "ttl_seconds": 2592000
+        },
+        {
+          "name": "monthly_payment",
+          "description": "Calculated monthly payment amount in USD",
+          "data_type": "float",
+          "ttl_seconds": 2592000
+        }
+      ]
+    },
+    {
+      "name": "transaction_features",
+      "description": "Real-time transaction features for fraud scoring and risk assessment",
+      "entity_type": "transaction",
+      "features": [
+        {
+          "name": "transaction_amount",
+          "description": "Transaction total amount in USD",
+          "data_type": "float",
+          "ttl_seconds": 3600
+        },
+        {
+          "name": "merchant_category",
+          "description": "Merchant category code (MCC) classification",
+          "data_type": "string",
+          "ttl_seconds": 3600
+        },
+        {
+          "name": "is_recurring",
+          "description": "Whether the transaction is a recurring payment",
+          "data_type": "boolean",
+          "ttl_seconds": 3600
+        }
+      ]
+    }
+  ],
+  "sample_data": {
+    "user_features": [
+      { "entity_id": "user_001", "features": { "credit_score": 750, "annual_income": 85000.00, "debt_to_income_ratio": 0.28, "account_age_days": 730, "num_prior_loans": 3 } },
+      { "entity_id": "user_002", "features": { "credit_score": 680, "annual_income": 52000.00, "debt_to_income_ratio": 0.35, "account_age_days": 365, "num_prior_loans": 1 } },
+      { "entity_id": "user_003", "features": { "credit_score": 810, "annual_income": 120000.00, "debt_to_income_ratio": 0.15, "account_age_days": 1095, "num_prior_loans": 7 } },
+      { "entity_id": "user_004", "features": { "credit_score": 620, "annual_income": 38000.00, "debt_to_income_ratio": 0.42, "account_age_days": 90, "num_prior_loans": 0 } },
+      { "entity_id": "user_005", "features": { "credit_score": 720, "annual_income": 67000.00, "debt_to_income_ratio": 0.31, "account_age_days": 548, "num_prior_loans": 2 } },
+      { "entity_id": "user_006", "features": { "credit_score": 790, "annual_income": 95000.00, "debt_to_income_ratio": 0.22, "account_age_days": 912, "num_prior_loans": 5 } },
+      { "entity_id": "user_007", "features": { "credit_score": 650, "annual_income": 45000.00, "debt_to_income_ratio": 0.38, "account_age_days": 180, "num_prior_loans": 0 } },
+      { "entity_id": "user_008", "features": { "credit_score": 770, "annual_income": 78000.00, "debt_to_income_ratio": 0.25, "account_age_days": 640, "num_prior_loans": 4 } },
+      { "entity_id": "user_009", "features": { "credit_score": 700, "annual_income": 58000.00, "debt_to_income_ratio": 0.33, "account_age_days": 420, "num_prior_loans": 2 } },
+      { "entity_id": "user_010", "features": { "credit_score": 830, "annual_income": 145000.00, "debt_to_income_ratio": 0.12, "account_age_days": 1460, "num_prior_loans": 10 } }
+    ],
+    "loan_features": [
+      { "entity_id": "loan_001", "features": { "principal_amount": 1500.00, "interest_rate": 10.5, "term_months": 6, "monthly_payment": 261.08 } },
+      { "entity_id": "loan_002", "features": { "principal_amount": 3200.00, "interest_rate": 15.0, "term_months": 12, "monthly_payment": 289.30 } },
+      { "entity_id": "loan_003", "features": { "principal_amount": 800.00, "interest_rate": 0.0, "term_months": 3, "monthly_payment": 266.67 } },
+      { "entity_id": "loan_004", "features": { "principal_amount": 5000.00, "interest_rate": 12.0, "term_months": 24, "monthly_payment": 235.37 } },
+      { "entity_id": "loan_005", "features": { "principal_amount": 2100.00, "interest_rate": 18.0, "term_months": 12, "monthly_payment": 192.50 } },
+      { "entity_id": "loan_006", "features": { "principal_amount": 950.00, "interest_rate": 10.0, "term_months": 4, "monthly_payment": 244.54 } },
+      { "entity_id": "loan_007", "features": { "principal_amount": 4500.00, "interest_rate": 8.5, "term_months": 18, "monthly_payment": 268.12 } },
+      { "entity_id": "loan_008", "features": { "principal_amount": 1200.00, "interest_rate": 0.0, "term_months": 6, "monthly_payment": 200.00 } },
+      { "entity_id": "loan_009", "features": { "principal_amount": 7500.00, "interest_rate": 14.0, "term_months": 36, "monthly_payment": 256.28 } },
+      { "entity_id": "loan_010", "features": { "principal_amount": 600.00, "interest_rate": 0.0, "term_months": 3, "monthly_payment": 200.00 } }
+    ],
+    "transaction_features": [
+      { "entity_id": "txn_001", "features": { "transaction_amount": 89.99, "merchant_category": "electronics", "is_recurring": false } },
+      { "entity_id": "txn_002", "features": { "transaction_amount": 1249.00, "merchant_category": "furniture", "is_recurring": false } },
+      { "entity_id": "txn_003", "features": { "transaction_amount": 49.99, "merchant_category": "fitness", "is_recurring": true } },
+      { "entity_id": "txn_004", "features": { "transaction_amount": 329.00, "merchant_category": "travel", "is_recurring": false } },
+      { "entity_id": "txn_005", "features": { "transaction_amount": 15.99, "merchant_category": "streaming", "is_recurring": true } },
+      { "entity_id": "txn_006", "features": { "transaction_amount": 2400.00, "merchant_category": "healthcare", "is_recurring": false } },
+      { "entity_id": "txn_007", "features": { "transaction_amount": 175.50, "merchant_category": "apparel", "is_recurring": false } },
+      { "entity_id": "txn_008", "features": { "transaction_amount": 599.00, "merchant_category": "electronics", "is_recurring": false } },
+      { "entity_id": "txn_009", "features": { "transaction_amount": 29.99, "merchant_category": "entertainment", "is_recurring": true } },
+      { "entity_id": "txn_010", "features": { "transaction_amount": 850.00, "merchant_category": "home_improvement", "is_recurring": false } }
+    ]
+  }
+}
